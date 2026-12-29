@@ -50,7 +50,7 @@ Without an RTX card it works as a regular player.
 ## Install
 If the **Releases** page has an installer, download and run it. It is not signed, so Windows SmartScreen may warn you:
 *More info → Run anyway*. The first time smoothing starts for a video, the engine is prepared for your card, which takes a few seconds.
-The interface follows the Windows language; change it from the settings (sun-shaped) button → *Dil / Language*.
+The interface and the program name follow the language chosen in the installer (60 FPS Video Player / Akıcı Oynatıcı); change it from the settings (sun-shaped) button → *Dil / Language*.
 
 ## Shortcuts
 Space or click: play/pause · F, F11 or double-click: full screen · A: smoothing · ← →: 5 s (Shift: 30 s) · ↑ ↓ or wheel: volume ·

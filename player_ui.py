@@ -53,7 +53,7 @@ class Karsilama(QWidget):
         simge = QLabel()
         simge.setPixmap(ikon("oynat", TURUNCU).pixmap(64, 64))
         simge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        baslik = QLabel("Akıcı Oynatıcı")
+        self.baslik = baslik = QLabel(dil.program_adi())
         baslik.setStyleSheet("font-size: 20pt; font-weight: 600;")
         aciklama = QLabel(t("Videoyu buraya sürükleyip bırakın ya da bir dosya seçin", "Drag and drop a video here or choose a file"))
         aciklama.setStyleSheet(f"color: {YAZI_SOLUK}; font-size: 10.5pt;")
@@ -134,7 +134,7 @@ class Pencere(QMainWindow):
         tam_ekran_kenarligi_kur(self)  # tam ekrana geçişte monitör kararmasın (mpv penceresinden önce)
         self.ayarlar = ayarlar
         dil.kur(ayarlar["dil"])
-        self.setWindowTitle("Akıcı Oynatıcı")
+        self._baslik_yaz()
         self.resize(1280, 780)
         self.setMinimumSize(720, 420)
         self.setStyleSheet(STIL)
@@ -425,10 +425,18 @@ class Pencere(QMainWindow):
         if self.motor.mod == GPU:
             self.motor.yeniden_kur()
 
+    def _baslik_yaz(self):
+        """Pencere başlığı; programın adı da dile göre değişir."""
+        yol = self.motor.yol if hasattr(self, "motor") else None
+        self.setWindowTitle(f"{Path(yol).name} — {dil.program_adi()}" if yol else dil.program_adi())
+
     def dil_sec(self, secim):
         self.ayarlar["dil"] = secim
         self.ayarlar.kaydet()
         dil.kur(secim)
+        QApplication.instance().setApplicationName(dil.program_adi())
+        self._baslik_yaz()
+        self.karsilama.baslik.setText(dil.program_adi())
         self._akici_yazi()  # menüler zaten her açılışta yeniden kuruluyor
         self.bildir(t("Dil değişti; tamamı yeniden başlatınca uygulanır",
                       "Language changed; restart to apply everywhere"), 3)
@@ -505,7 +513,7 @@ class Pencere(QMainWindow):
         if self.motor.yol != self._son_yol:   # yeni dosya (pencereye bırakılarak açılmış olabilir)
             self._son_yol = self.motor.yol
             if self.motor.yol:
-                self.setWindowTitle(f"{Path(self.motor.yol).name} — Akıcı Oynatıcı")
+                self._baslik_yaz()
                 if self.yigin.currentWidget() is self.karsilama:
                     self.yigin.setCurrentWidget(self.video)
             self._komsu_dugmeleri()

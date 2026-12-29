@@ -20,8 +20,8 @@ static class Baslatici
         {
             bool turkce = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr";
             MessageBox.Show(turkce ? "Akıcı Oynatıcı dosyaları eksik. Lütfen programı yeniden kurun."
-                                   : "Akıcı Oynatıcı files are missing. Please reinstall the program.",
-                            "Akıcı Oynatıcı", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                   : "60 FPS Video Player files are missing. Please reinstall the program.",
+                            turkce ? "Akıcı Oynatıcı" : "60 FPS Video Player", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
         var komut = new StringBuilder(Tirnak(betik));

@@ -1,26 +1,26 @@
 ﻿; Akıcı Oynatıcı kurulum betiği (Inno Setup 6, ücretsiz: https://jrsoftware.org/isinfo.php)
 ; Önce dağıtım klasörü hazırlanır:  runtime\vs\python.exe araclar\dagitim_hazirla.py
 ; Sonra derlenir:                   "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" kurulum\AkiciOynatici.iss
-; Çıktı: dist\AkiciOynatici-Kurulum.exe
+; Çıktı: dist\60FPS-Video-Player-Setup.exe
 
-#define Ad "Akıcı Oynatıcı"
+; Programın adı dile göre değişir: [CustomMessages] ProgramAdi
 #define Surum "1.0.0"
 #define Exe "AkiciOynatici.exe"
 #define ProgId "AkiciOynatici.Video"
 
 [Setup]
 AppId={{A0AD6585-0E2A-453F-BEA3-4291A0A2B592}
-AppName={#Ad}
+AppName={cm:ProgramAdi}
 AppVersion={#Surum}
 AppPublisher=DLuciferD
 ; Varsayılan yol Türkçe karaktersiz (kullanıcı değiştirirse de çalışır: başlatıcı UTF-8 kod sayfası kullanıyor)
 DefaultDirName={autopf}\AkiciOynatici
-DefaultGroupName={#Ad}
+DefaultGroupName={cm:ProgramAdi}
 UninstallDisplayIcon={app}\{#Exe}
-UninstallDisplayName={#Ad}
+UninstallDisplayName={cm:ProgramAdi}
 SetupIconFile=..\ui\uygulama_ikonu.ico
 OutputDir=..\dist
-OutputBaseFilename=AkiciOynatici-Kurulum
+OutputBaseFilename=60FPS-Video-Player-Setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 LZMANumBlockThreads=4
@@ -44,6 +44,8 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
+tr.ProgramAdi=Akıcı Oynatıcı
+en.ProgramAdi=60 FPS Video Player
 tr.Masaustu=Masaüstüne kısayol oluştur
 en.Masaustu=Create a desktop shortcut
 tr.EkKisayollar=Ek kısayollar:
@@ -64,16 +66,26 @@ Name: "birlikteac"; Description: "{cm:BirlikteAc}"; GroupDescription: "{cm:Ilisk
 [Files]
 Source: "..\dist\AkiciOynatici\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+; Dil değiştirilerek yeniden kurulunca öbür dildeki eski kısayol kalmasın
+Type: files; Name: "{autoprograms}\Akıcı Oynatıcı.lnk"
+Type: files; Name: "{autoprograms}\60 FPS Video Player.lnk"
+Type: files; Name: "{autodesktop}\Akıcı Oynatıcı.lnk"
+Type: files; Name: "{autodesktop}\60 FPS Video Player.lnk"
+
+[UninstallDelete]
+Type: files; Name: "{app}\kurulum_dili.txt"
+
 [Icons]
-Name: "{autoprograms}\{#Ad}"; Filename: "{app}\{#Exe}"
-Name: "{autodesktop}\{#Ad}"; Filename: "{app}\{#Exe}"; Tasks: masaustu
+Name: "{autoprograms}\{cm:ProgramAdi}"; Filename: "{app}\{#Exe}"
+Name: "{autodesktop}\{cm:ProgramAdi}"; Filename: "{app}\{#Exe}"; Tasks: masaustu
 
 [Registry]
 ; "Birlikte aç" (varsayılan oynatıcıyı değiştirmez; kullanıcı isterse kendisi seçer)
-Root: HKA; Subkey: "Software\Classes\{#ProgId}"; ValueType: string; ValueData: "Video ({#Ad})"; Flags: uninsdeletekey; Tasks: birlikteac
+Root: HKA; Subkey: "Software\Classes\{#ProgId}"; ValueType: string; ValueData: "Video ({cm:ProgramAdi})"; Flags: uninsdeletekey; Tasks: birlikteac
 Root: HKA; Subkey: "Software\Classes\{#ProgId}\DefaultIcon"; ValueType: string; ValueData: "{app}\{#Exe},0"; Tasks: birlikteac
 Root: HKA; Subkey: "Software\Classes\{#ProgId}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Exe}"" ""%1"""; Tasks: birlikteac
-Root: HKA; Subkey: "Software\Classes\Applications\{#Exe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#Ad}"; Flags: uninsdeletekey; Tasks: birlikteac
+Root: HKA; Subkey: "Software\Classes\Applications\{#Exe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{cm:ProgramAdi}"; Flags: uninsdeletekey; Tasks: birlikteac
 Root: HKA; Subkey: "Software\Classes\Applications\{#Exe}\shell\open\command"; ValueType: string; ValueData: """{app}\{#Exe}"" ""%1"""; Tasks: birlikteac
 #define Uzanti(U) \
   'Root: HKA; Subkey: "Software\Classes\' + U + '\OpenWithProgids"; ValueType: string; ValueName: "' + ProgId + '"; ValueData: ""; Flags: uninsdeletevalue; Tasks: birlikteac' + NewLine + \
@@ -89,9 +101,16 @@ Root: HKA; Subkey: "Software\Classes\Applications\{#Exe}\shell\open\command"; Va
 #emit Uzanti(".m4v")
 
 [Run]
-Filename: "{app}\{#Exe}"; Description: "{cm:Baslat,{#Ad}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#Exe}"; Description: "{cm:Baslat,{cm:ProgramAdi}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
+// Sihirbazda seçilen dil programa da geçsin (dil.py okur)
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    SaveStringToFile(ExpandConstant('{app}\kurulum_dili.txt'), ActiveLanguage, False);
+end;
+
 // Kaldırırken: ayarlar ve TensorRT motor önbelleği (%LOCALAPPDATA%\AkiciOynatici) de silinsin mi?
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var

@@ -23,7 +23,7 @@ VARSAYILAN = {
     "alt_kutu": False,          # yazının arkasına yarı saydam kutu (kontur yerine)
     "son_klasor": "",
     "oto_sonraki": True,   # video bitince klasördeki sıradaki video başlasın
-    "dil": "oto",          # arayüz dili: oto (Windows diline göre) / tr / en
+    "dil": "oto",          # arayüz dili: oto (kurulumda seçilen, yoksa Windows dili) / tr / en
     "goruntu": {},         # renk/keskinlik kaydırıcıları (ui/efektler.GORUNTU), yoksa 0
     "ses_ayar": {},        # "bas", "tiz" (dB), "eq": 10 bant (dB)
     "goruntu_profil": "",  # son seçilen hazır ayar (Türkçe adı); elle değişince ""

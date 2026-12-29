@@ -16,6 +16,7 @@ from PySide6.QtGui import QFont, QGuiApplication, QIcon  # noqa: E402
 from PySide6.QtNetwork import QLocalServer, QLocalSocket  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
+import dil  # noqa: E402
 import gunluk  # noqa: E402
 from player_ui import Pencere  # noqa: E402
 from settings import Ayarlar  # noqa: E402
@@ -95,7 +96,6 @@ def main():
     if calisana_gonder(ilk):
         gunluk.log.info("Çalışan oynatıcıya gönderildi, bu süreç kapanıyor")
         return
-    app.setApplicationName("Akıcı Oynatıcı")
     app.setWindowIcon(QIcon(str(Path(__file__).resolve().parent / "ui" / "uygulama_ikonu.ico")))
     try:  # görev çubuğunda Python simgesi değil kendi ikonumuz görünsün
         import ctypes
@@ -106,7 +106,10 @@ def main():
     yazi.setPointSizeF(10)
     yazi.setHintingPreference(QFont.HintingPreference.PreferFullHinting)
     app.setFont(yazi)
-    pencere = Pencere(Ayarlar(), ilk)
+    ayarlar = Ayarlar()
+    dil.kur(ayarlar["dil"])
+    app.setApplicationName(dil.program_adi())
+    pencere = Pencere(ayarlar, ilk)
     sunucu = sunucu_kur(pencere)  # noqa: F841  (pencereye bağlı, açık kalmalı)
     pencere.show()
     sys.exit(app.exec())

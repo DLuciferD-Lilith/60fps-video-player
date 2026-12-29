@@ -222,7 +222,7 @@ def akicilik_menusu(menu: QMenu, pencere):
     menu.addAction(oto)
     dil_menu = menu.addMenu("Dil / Language")
     dgrup = QActionGroup(dil_menu)
-    for kod, ad in (("oto", t("Otomatik (Windows dili)", "Automatic (Windows language)")),
+    for kod, ad in (("oto", t("Otomatik", "Automatic")),
                     ("tr", "Türkçe"), ("en", "English")):
         _secenek(dil_menu, dgrup, ad, a["dil"] == kod, lambda _=False, k=kod: pencere.dil_sec(k))
 
