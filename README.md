@@ -1,8 +1,8 @@
-# Akıcı Oynatıcı (Smooth Player)
+# 60 FPS Video Player
 
 [Türkçe](#türkçe)
 
-![Akıcı Oynatıcı playing a 24 fps film at 60 fps](docs/screenshot.png)
+![60 FPS Video Player playing a 24 fps film at 60 fps](docs/screenshot.png)
 <sub>Film in the screenshot: *Sintel*, © Blender Foundation, [durian.blender.org](https://durian.blender.org), CC BY 3.0.</sub>
 
 A Windows video player that plays 24 fps movies and shows at **48/60 fps in real time** by generating in-between frames with AI (RIFE).
