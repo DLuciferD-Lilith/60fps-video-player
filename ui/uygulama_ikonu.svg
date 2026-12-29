@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22222a"/>
+      <stop offset="1" stop-color="#0d0d10"/>
+    </linearGradient>
+    <linearGradient id="turuncu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb066"/>
+      <stop offset="0.55" stop-color="#ff7a1a"/>
+      <stop offset="1" stop-color="#e85d00"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#zemin)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <!-- hız çizgileri: akıcılık -->
+  <g stroke-linecap="round" stroke="#ff7a1a">
+    <line x1="40" y1="96" x2="84" y2="96" stroke-width="12" stroke-opacity="0.35"/>
+    <line x1="28" y1="128" x2="84" y2="128" stroke-width="12" stroke-opacity="0.6"/>
+    <line x1="40" y1="160" x2="84" y2="160" stroke-width="12" stroke-opacity="0.35"/>
+  </g>
+  <!-- oynat üçgeni (yuvarlatılmış köşeler) -->
+  <path d="M104 70 Q104 56 116 63 L200 116 Q212 128 200 140 L116 193 Q104 200 104 186 Z" fill="url(#turuncu)"/>
+</svg>

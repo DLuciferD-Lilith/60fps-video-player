@@ -1,0 +1,14 @@
+# Oynatıcının çalışma ortamı (Python 3.14, Windows x64). araclar/ortam_kur.ps1 kurar.
+PySide6-Essentials==6.12.1
+shiboken6==6.12.1
+numpy==2.5.3
+PyOpenGL==3.1.10
+python-mpv==1.0.8
+PyNvVideoCodec==2.2.3
+cuda-python==12.9.7
+cuda-bindings==12.9.9
+cuda-pathfinder==1.8.3
+tensorrt-rtx-cu12-libs==1.6.1.120
+tensorrt-rtx-cu12-bindings==1.6.1.120
+# yalnızca araclar/pencere_testi.py için
+psutil==7.2.2

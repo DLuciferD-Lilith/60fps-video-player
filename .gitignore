@@ -1,0 +1,20 @@
+# Kurulan ortam ve çıktılar (araclar/ortam_kur.ps1 ve araclar/dagitim_hazirla.py üretir)
+runtime/
+dist/
+deneme/
+yedek_pyqt6/
+__pycache__/
+*.pyc
+
+# Kişisel çalışma notları
+PROJE_DURUMU.md
+DAGITIM_HAZIRLIK.md
+# Yalnızca eski yerel denemelerle çalışan test
+araclar/cekirdek_testi.py
+
+# Anahtar, sertifika, parola
+gizli/
+.env*
+*.pfx
+*.pem
+*.key
