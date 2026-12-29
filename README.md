@@ -1,6 +1,6 @@
 # 60 FPS Video Player
 
-[Türkçe](#türkçe)
+**[Download for Windows](https://github.com/DLuciferD-Lilith/60fps-video-player/releases/latest)** · [Türkçe](#türkçe)
 
 ![60 FPS Video Player playing a 24 fps film at 60 fps](docs/screenshot.png)
 <sub>Film in the screenshot: *Sintel*, © Blender Foundation, [durian.blender.org](https://durian.blender.org), CC BY 3.0.</sub>
@@ -48,9 +48,12 @@ Creating frames is real work for the graphics card. Measured on an RTX 4070 Ti S
 Without an RTX card it works as a regular player.
 
 ## Install
-If the **Releases** page has an installer, download and run it. It is not signed, so Windows SmartScreen may warn you:
-*More info → Run anyway*. The first time smoothing starts for a video, the engine is prepared for your card, which takes a few seconds.
-The interface and the program name follow the language chosen in the installer (60 FPS Video Player / Akıcı Oynatıcı); change it from the settings (sun-shaped) button → *Dil / Language*.
+1. Download **60FPS-Video-Player-Setup.exe** from the [Releases page](https://github.com/DLuciferD-Lilith/60fps-video-player/releases/latest) and run it.
+2. It is not signed, so Windows SmartScreen may warn you: *More info → Run anyway*.
+3. Choose English or Turkish. The program name follows the language: **60 FPS Video Player** or **Akıcı Oynatıcı**.
+
+The first time smoothing starts for a video, the engine is prepared for your card, which takes a few seconds.
+You can change the language later from the settings (sun-shaped) button → *Dil / Language*.
 
 ## Shortcuts
 Space or click: play/pause · F, F11 or double-click: full screen · A: smoothing · ← →: 5 s (Shift: 30 s) · ↑ ↓ or wheel: volume ·
@@ -71,6 +74,8 @@ Third-party components keep their own licenses: [UCUNCU_TARAF_LISANSLARI.md](UCU
 ---
 
 ## Türkçe
+
+**[Windows için indir](https://github.com/DLuciferD-Lilith/60fps-video-player/releases/latest)** · Programın Türkçe adı: **Akıcı Oynatıcı**
 
 24 fps film ve dizileri, yapay zekâyla (RIFE) ara kareler üreterek **gerçek zamanlı 48/60 fps** oynatan Windows video oynatıcısı.
 Videoyu önceden dönüştürmek gerekmez: dosyayı açın, izleyin.
@@ -99,8 +104,11 @@ yarıya indirir ve güç tasarrufu sağlar.
 RTX kartı olmayan bilgisayarlarda normal bir oynatıcı olarak çalışır.
 
 ### Kurulum
-**Releases** sayfasında kurulum dosyası varsa indirip çalıştırın. Dosya imzasız olduğu için Windows SmartScreen uyarı
-gösterebilir: *Ek bilgi → Yine de çalıştır*. Bir videoda akıcılık ilk kez açılırken motor kartınıza göre hazırlanır, birkaç saniye sürer.
+1. [Releases sayfasından](https://github.com/DLuciferD-Lilith/60fps-video-player/releases/latest) **60FPS-Video-Player-Setup.exe** dosyasını indirip çalıştırın.
+2. Dosya imzasız olduğu için Windows SmartScreen uyarı gösterebilir: *Ek bilgi → Yine de çalıştır*.
+3. Türkçe ya da İngilizce seçin. Programın adı da dile göre değişir: **Akıcı Oynatıcı** ya da **60 FPS Video Player**.
+
+Dili sonradan ayarlar (güneş simgeli) düğmesi → *Dil / Language* ile değiştirebilirsiniz. Bir videoda akıcılık ilk kez açılırken motor kartınıza göre hazırlanır, birkaç saniye sürer.
 
 ### Kısayollar
 | Tuş | İşlev |
